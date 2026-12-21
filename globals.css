@@ -265,3 +265,16 @@ dialog.accounts{width:min(730px,95vw);max-height:85dvh;overflow:auto;padding:22p
 .accounts small,.accounts p{display:block;color:var(--sub);margin:7px 0;line-height:1.55}
 .accounts [role=alert]{color:#a03029}.accounts input{padding:9px;border:1px solid var(--rule);border-radius:7px;margin-right:8px;max-width:100%}
 .accounts h2{font-size:17px}
+.identity,.personal{display:flex;align-items:center;gap:10px;text-align:left;color:var(--ink)}
+.identity{border-radius:12px;padding:4px 9px;background:transparent}
+.identity:hover,.identity:focus-visible{background:var(--mint)}
+.identity b,.identity small{display:block;line-height:1.4}
+.identity b{font-size:14px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.identity small{color:var(--accent);font-size:12px}
+.face{display:inline-grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#07675a;color:white;font-size:17px;flex:none;font-weight:700;object-fit:cover}
+.personal{background:#f0f7f5;border-radius:14px;padding:17px;margin-bottom:12px;gap:17px}
+.personal .face{width:76px;height:76px;font-size:32px}
+.personal strong{font-size:16px}
+.personal small{margin:4px 0}
+.accounts section h2{margin-top:22px}
+@media(max-width:650px){.identity b{max-width:9ch}.identity{padding:2px;gap:5px}.personal{padding:10px;gap:9px}.personal .face{width:54px;height:54px}}
