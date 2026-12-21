@@ -283,3 +283,35 @@ dialog.accounts{width:min(730px,95vw);max-height:85dvh;overflow:auto;padding:22p
 .signin #remember{width:17px;height:17px;margin:0;accent-color:#00695c}
 .signin .keep[hidden]+#limits{display:none}
 .signin #limits{margin:7px 0 16px;font-size:12px}
+
+/* Keep read-only ratings together, separate from the edit action column. */
+.roster[aria-label="只读源库"] :is(th,td):nth-last-child(-n+2) {
+  width: 5.5em;
+  text-align: left;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.roster[aria-label="只读源库"] :is(th,td):last-child { width: 11em; }
+.leagues.zones button{padding-inline:10px}
+@media(max-width:760px){.toolbar .leagues.zones{grid-column:1/-1}.toolbar .zones~.search{grid-row:auto;grid-column:1/-1}.toolbar .zones+.club-select{grid-column:1/-1}}
+@media(min-width:1051px) and (max-width:1350px){.toolbar.ranges{column-gap:8px}}
+[data-tier]{--tone:#4b596b;--tint:#eef1f5}
+[data-tier=owner]{--tone:#7136aa;--tint:#f2e9ff}
+[data-tier=admin]{--tone:#164fa3;--tint:#e7f0ff}
+[data-tier=member]{--tone:#00654f;--tint:#dff6ed}
+[data-tier=disabled],[data-tier=rejected]{--tone:#a12928;--tint:#ffebe7}
+.role-tag,.accounts button.role-btn{color:var(--tone);background:var(--tint)}
+.role-tag{display:inline-block;border-radius:6px;padding:2px 7px;vertical-align:middle;font-size:12px;font-weight:600;line-height:1.5}
+.accounts b .role-tag,.accounts strong .role-tag{margin-left:5px}
+.accounts button.role-btn:hover{background:var(--tone);color:white}
+.accounts .log-tab{display:inline-flex;align-items:center;gap:6px;font-weight:650}
+.accounts .log-tab[aria-pressed=false]:not(:hover){background:#fff4db;color:#874608;box-shadow:inset 0 0 0 1px #eed49c}
+.audit-entry{border-left:4px solid #c48928;padding:3px 12px;line-height:1.6}
+.audit-entry[data-kind=member]{border-color:#098665}
+.audit-entry[data-kind=admin]{border-color:#3477ce}
+.audit-entry[data-kind=observer]{border-color:#748297}
+.audit-entry[data-kind=disabled]{border-color:#c44837}
+.audit-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.audit-head time{color:var(--sub);font-size:13px}
+.audit-line{margin-top:5px;color:var(--sub)}
+.audit-line b{color:var(--ink)}
