@@ -329,3 +329,6 @@ dialog.accounts{width:min(730px,95vw);max-height:85dvh;overflow:auto;padding:22p
 .roster[aria-label="单队名单"] :is(th,td):first-child{width:19%}
 .roster[aria-label="单队名单"] td:nth-child(4){white-space:nowrap}
 .rollback>div{max-height:38vh;overflow:auto}
+
+.chip .player-title{width:100%;align-items:flex-start}
+.player-title .main-flag{margin-left:auto;flex:none;width:18px;height:12px;max-height:1em;margin-top:calc((1.34em - min(12px,1em))/2);border-radius:1px;box-shadow:0 0 0 1px #152d3620}
