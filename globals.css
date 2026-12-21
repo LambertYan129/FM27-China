@@ -278,3 +278,8 @@ dialog.accounts{width:min(730px,95vw);max-height:85dvh;overflow:auto;padding:22p
 .personal small{margin:4px 0}
 .accounts section h2{margin-top:22px}
 @media(max-width:650px){.identity b{max-width:9ch}.identity{padding:2px;gap:5px}.personal{padding:10px;gap:9px}.personal .face{width:54px;height:54px}}
+
+.signin .keep:not([hidden]){display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;color:var(--accent);font-weight:600}
+.signin #remember{width:17px;height:17px;margin:0;accent-color:#00695c}
+.signin .keep[hidden]+#limits{display:none}
+.signin #limits{margin:7px 0 16px;font-size:12px}
