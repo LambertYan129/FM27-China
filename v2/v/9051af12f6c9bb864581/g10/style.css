@@ -1,0 +1,105 @@
+.management[open]{display:flex;flex-direction:column;width:min(1260px,96vw);height:min(850px,93dvh);max-height:96dvh;max-width:98vw;padding:0;overflow:hidden;font-size:14px;color:#183638;box-shadow:0 14px 70px #16352c33}
+.management::backdrop{background:#132a3c70}
+.management .mg-top,.mg-line,.mg-pages,.mg-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.management .mg-top{padding:15px 22px;border-bottom:1px solid var(--line);gap:16px}
+.mg-top>button{margin-left:auto}
+.management :is(input,select,button){font-size:14px;min-height:36px;padding:5px 11px}
+.mg-form{align-items:end;padding:12px 22px;background:#f7faf9}
+.mg-form label{flex:1 0 auto;min-width:80px;gap:2px}
+.mg-form label:has([name=term]){min-width:220px}
+.mg-form label:has([type=number]){flex:0 0 78px;min-width:0}
+.mg-form label:has([name=team]){max-width:240px}
+.mg-form input,.mg-form select{width:100%}
+.management small,.mg-note{display:block;color:#516977;font-size:12px;line-height:1.6}
+.mg-note{padding:7px 22px;background:#edf5f2;color:#265846}
+.management .mg-danger,.management .mg-error{color:#a03528}
+.mg-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.mg-member,.mg-entry,.mg-audit{display:grid;gap:14px;align-items:center;padding:14px 22px;border-bottom:1px solid #e1eae7;overflow-wrap:anywhere}
+.mg-member{grid-template-columns:48px 1fr auto;min-height:90px}
+.mg-member strong{font-size:16px}
+.mg-avatar{display:grid;place-items:center;background:#e2efeb;color:#215341;border-radius:50%;width:46px;height:46px;object-fit:cover;font-size:18px;font-weight:600}
+.mg-member .mg-contribution{background:#eaf4f0;border-color:#c2dacf}
+.mg-audit{grid-template-columns:230px 1fr 2fr}
+.mg-entry{grid-template-columns:1.16fr 1fr 1.66fr 1fr 1fr 1fr;align-items:start}
+.mg-entry:hover,.mg-member:hover{background:#f8fbfa}
+.mg-entry .mg-change small{max-height:65px;overflow:auto}
+.mg-entry .mg-status strong{color:#5a6871;font-weight:500}
+.mg-entry .mg-status strong.mg-latest{color:#09744d;font-weight:700}
+.mg-entry .mg-status button{display:block;margin-top:5px}
+.mg-entry.mg-head{position:sticky;top:0;background:#f2f6f5;font-size:13px;padding-block:10px;z-index:1}
+.mg-id summary{cursor:pointer;font-size:12px;color:#186653;line-height:1.8}
+.mg-id small{user-select:all}
+.mg-pages{border-top:1px solid var(--line);padding:10px 22px;justify-content:flex-end}
+.mg-pages span{margin-right:auto;color:#40585e}
+.mg-pages input{width:74px}
+.mg-empty{padding:64px 12px;text-align:center;color:var(--muted)}
+.management.mg-drawer{margin-right:0;height:100dvh;max-height:100dvh;border-radius:14px 0 0 14px;width:min(1110px,90vw)}
+@media(max-width:1024px){
+ .management .mg-top{gap:6px;padding:10px 12px}
+ .management .mg-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px 12px}
+ .mg-form label:has([name=term]){grid-column:span 2;min-width:0}
+ .mg-form .mg-line{grid-column:span 2}
+ .mg-entry{gap:8px;padding:12px;font-size:13px}
+ .mg-member{padding:12px}
+ .mg-filters{max-height:31dvh;overflow:auto}
+}
+@media(max-width:800px){
+ .management[open],.management.mg-drawer{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0}
+ .management .mg-top nav{order:1;width:100%;display:flex}
+ .management nav button{flex:1;min-width:0}
+ .management :is(input,button,select){min-height:44px;padding:5px 8px}
+ .management .mg-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .management .mg-form:has([name=term]){padding-bottom:0}
+ .mg-mobile>summary{list-style-position:inside;padding:12px 14px;cursor:pointer;font-weight:600;color:var(--green);background:#f7faf9}
+ .mg-filters:has(.mg-mobile[open]){max-height:48dvh}
+ .mg-mobile .mg-form .mg-line{grid-column:auto}
+ .mg-mobile .mg-form{padding-bottom:8px}
+ .mg-form label:has([name=team]){max-width:none}
+ .mg-entry.mg-head{display:none}
+ .mg-entry{grid-template-columns:1fr 1fr;font-size:14px;gap:6px 12px}
+ .mg-entry>:nth-child(3),.mg-entry>:nth-child(6){grid-column:1/-1}
+ .mg-entry>:nth-child(3)::before{content:"CA / PA　"}
+ .mg-entry>:nth-child(4)::before{content:"修改时　";color:#506675}
+ .mg-entry>:nth-child(5)::before{content:"当前　";color:#506675}
+ .mg-status{display:flex;align-items:center;justify-content:space-between}
+ .mg-member{grid-template-columns:46px 1fr;gap:8px 12px}
+ .mg-member .mg-line{grid-column:1/-1}
+ .mg-pages{padding:8px 10px;gap:5px;justify-content:center}
+ .mg-pages span{width:100%;text-align:center;font-size:12px}
+ .mg-pages input,.mg-pages button:last-child,.mg-pages button:not(:nth-child(2),:nth-last-child(3),[aria-current]){display:none}
+ .mg-pages [aria-current]{min-width:44px}
+ .mg-audit{grid-template-columns:1fr;padding:12px;gap:2px}
+ .mg-note{padding:5px 12px}
+}
+
+/* The notice also lives inside the top layer so editors stay usable. */
+.entry-notice{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;flex:none;max-height:24dvh;overflow:auto;overflow-wrap:anywhere;background:#fff4d6;color:#67380c;border-bottom:1px solid #e7c067;padding:10px 18px;font:14px/1.55 "Microsoft YaHei",sans-serif}
+.entry-notice strong{font-size:15px;color:#7b3900}
+.entry-notice span{min-width:0;flex:1 1 250px;white-space:pre-wrap}
+.entry-notice small{font-size:12px;color:#745120}
+.entry-write[inert]{opacity:.48;filter:grayscale(1);pointer-events:none}
+.management nav{display:flex;gap:5px;flex-wrap:wrap}
+.management .entry-open{font-weight:650;color:#006957;border-color:#8dbfb1;background:#eef8f5}
+.entry-box{box-sizing:border-box;width:min(480px,94vw);max-height:92dvh;overflow:auto;padding:22px;border:1px solid #dae5e1;border-radius:14px;color:#183638;background:#fff;box-shadow:0 12px 44px #132a3c33;overflow-wrap:anywhere}
+.entry-box::backdrop{background:#112f4390}
+.entry-title,.entry-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.entry-title h2{margin:0;font-size:19px}
+.entry-badge{background:#e3f4ee;color:#126452;border-radius:20px;padding:5px 12px;font-size:13px}
+.entry-badge.paused{color:#894600;background:#fff1cb}
+.entry-content{margin:17px 0 10px;line-height:1.6;font-size:14px}
+.entry-content label{display:grid;gap:6px;margin:15px 0 4px;font-weight:600}
+.entry-content textarea,.entry-content input{box-sizing:border-box;min-width:0;max-width:100%;width:100%;border:1px solid #acc4bc;border-radius:7px;background:white;color:#163333;padding:10px;font-size:16px;line-height:1.45;resize:vertical;min-height:44px}
+.entry-content textarea{font:15px/1.6 "Microsoft YaHei",sans-serif}
+.entry-content small{color:#516977}
+.entry-scope{background:#f0f6f4;color:#355854;padding:11px 13px;border-radius:7px}
+.entry-status{font-size:14px;color:#7c4207;line-height:1.5}
+.entry-actions{justify-content:flex-end;margin-top:12px}
+.entry-actions button{min-height:44px;padding:9px 16px}
+.entry-actions .primary{background:#006958;color:white}
+@media(max-width:800px){
+ .management .mg-top nav .entry-open{flex:1 0 100%;min-height:42px}
+ .entry-box{padding:16px}
+ .entry-notice{gap:2px 8px;padding:8px 12px;font-size:13px}
+ .entry-notice span{flex-basis:100%}
+}
+

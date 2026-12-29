@@ -1,0 +1,73 @@
+#access{width:min(400px,92%);margin:clamp(24px,12vh,132px) auto;padding:clamp(20px,5vw,36px);border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 12px 40px #173d3310}
+#access .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--green)}
+.brand strong{font:bold 22px 'Segoe UI',sans-serif;letter-spacing:-.04em}
+#login,#login label:not(.remember){display:grid;gap:6px}
+#login{margin-top:18px;gap:15px}
+#login input{width:100%}
+#login input[type=checkbox]{width:17px;margin:0;min-height:17px;accent-color:var(--green)}
+#login .remember,.accessLinks{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#login .remember{justify-content:start;font-size:14px;color:var(--muted)}
+.accessLinks button{border:0;padding:0 4px;font-size:14px}
+#access button.primary{background:#12604f;color:white}
+#authStatus:not(:empty),#connection:not(:empty){padding:10px;color:#804606;background:#fff5df;border-radius:6px;overflow-wrap:anywhere}
+#connection{text-align:center}
+.portrait{width:72px;height:72px;object-fit:cover;border-radius:50%}
+#site header .line{flex-wrap:wrap}
+@media(max-width:600px){#site header .line{justify-content:flex-start}#site header b{width:100%}}
+.sheet.account{width:min(420px,94vw);overflow-wrap:anywhere}
+.account .content{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.account .content p{margin:0}
+.account input,.account label{width:100%;min-width:0}
+.name-status{color:var(--green);font-size:14px}
+.name-status:empty{display:none}
+#site .rank{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(min-width:731px){
+ #site .grid.rank{grid-template-columns:1.65fr 1fr .85fr .8fr .75fr 1.7fr}
+}
+#site .rank small:empty{display:none}
+#site :focus-visible,.sheet :focus-visible,.management :focus-visible{outline:3px solid #935410;outline-offset:-3px}
+@media(max-width:960px){
+ .studio #site #tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .studio #site #tabs:has(button:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .studio #site #tabs button{padding-inline:2px;font-size:14px;line-height:1.35;white-space:normal}
+ .studio #site .pick .leagues{flex-wrap:wrap}
+ .studio #site .pick .leagues button{min-width:46px}
+ .studio #site .pick #q{flex:1 1 130px;min-width:112px}
+ .studio #site #actions{flex-wrap:wrap}
+ .studio #site .pick #choose,.studio #site .pick #area{max-width:100%}
+ .studio #site .filters[hidden],.studio .account [hidden]{display:none!important}
+ .studio .sheet,.studio .profile{max-height:94dvh;overscroll-behavior:contain}
+ .studio .sheet :is(input,select,textarea),.management :is(input,select,textarea),#login input{font-size:16px;min-width:0;max-width:100%}
+ .studio .sheet :is(button,input:not([type=checkbox]),select),.studio .management button,#login button,.studio .profile button{min-height:44px}
+ .studio .sheet .row{flex-wrap:wrap}
+ .studio .management .mg-form label{min-width:0;max-width:100%}
+ .studio .management .mg-form:has([name=search])>.mg-line{grid-column:auto}
+ .studio .management .mg-form:has([name=search])>.mg-line button{flex:1}
+ .studio .management .mg-member .mg-line{gap:6px}
+ .studio .management .mg-member button{flex:auto}
+ .studio .management .mg-form :is(input,select){width:100%}
+}
+@media(max-width:420px){
+ .studio #site #tabs:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio #site .pick #q{order:2;flex-basis:calc(100% - 75px)}
+ .studio #site .pick #toggle{order:3;min-width:60px}
+ .studio #site .pick .leagues:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .studio #site .filters .range{grid-column:1/-1;gap:6px;font-size:14px}
+ .studio #site .range input{max-width:32%;flex:1}
+ .studio .sheet .inputs{grid-template-columns:minmax(0,1fr)}
+ .studio .sheet .inputs>*{grid-column:1}
+}
+@media(max-height:540px) and (max-width:960px){
+ .studio .management[open]{overflow:auto;display:block}
+ .studio .management .mg-body{overflow:visible}
+}
+
+#login[hidden]{display:none!important}
+#login .remember[hidden]{display:none!important}
+
+@media(min-width:961px){
+ body.studio.compact[data-scale]{height:var(--page-height,100dvh)}
+ body.studio.compact>#site:not([hidden]){display:flex;flex-direction:column;flex:1 0 auto;min-width:0}
+ body.studio.compact>#site>header,body.studio.compact>#site>#connection{flex:none}
+ body.studio.compact>#site>main.wrap{min-width:0}
+}
