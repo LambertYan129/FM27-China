@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM27 中国联赛 · 球员定档</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; frame-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://jvffkiqrgfhaitfrmyik.supabase.co">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../v/b800b355856fd44d12a1/squads/style.css">
+<link rel="stylesheet" href="../v/b800b355856fd44d12a1/detail/style.css">
+<link rel="stylesheet" href="../v/b800b355856fd44d12a1/detail/board.css">
+<link rel="stylesheet" href="../v/b800b355856fd44d12a1/g09/style.css">
+<link rel="stylesheet" href="../v/b800b355856fd44d12a1/g10/style.css">
+<link rel="stylesheet" href="../v/b800b355856fd44d12a1/g11/style.css">
+<link rel="stylesheet" href="../v/b800b355856fd44d12a1/g14a/access.css"></head>
+<body>
+<section id="access">
+  <div class="brand"><strong>FM27</strong> 中国联赛球员定档</div>
+  <h1>登录工作台</h1>
+  <form hidden inert id="login" method="post" autocomplete="on">
+    <label>邮箱<input name="email" type="email" autocomplete="username" required></label>
+    <label>密码<input name="password" type="password" autocomplete="current-password" required></label>
+    <p>仅限原有账号登录。关闭标签页后请重新登录。</p>
+    <button type="submit" id="submit" class="primary">登录</button>
+    <div class="accessLinks"><a id="guest" rel="noreferrer noopener">游客浏览</a></div>
+  </form>
+  <button id="disconnect" hidden>清除会话</button>
+  <p id="authStatus" role="status"></p>
+  <button id="retry" hidden>重新连接</button>
+</section>
+<div id="site" hidden><div id="connection" role="alert"></div>
+
+<header><div class="wrap line"><b>FM27 <span>中国联赛球员定档</span></b><span id="role">正在同步</span></div></header>
+<main class="wrap">
+<div class="line top"><h1>球员定档</h1><nav id="tabs" aria-label="核对视图"></nav></div>
+<section>
+<div class="filters">
+<label>联赛<select id="league"></select></label>
+<label id="area">分区<select id="zone"><option>北区</option><option>南区</option></select></label>
+<label id="choose">球队<select id="team"></select></label>
+<label>查看日期<input type="date" id="day" min="2026-01-01" max="2026-12-31" required></label>
+<label>归属口径<select id="mode"><option value="current">动态分队 · 当前 CA</option><option value="raw">固定对照 · 原库 CA</option><option value="actual">实际球队</option><option value="contract">合同球队</option></select></label>
+<label id="scopeLabel">名单<select id="scope"><option value="main">主名单</option><option value="season">全季名单</option></select></label>
+</div>
+<div class="line heading"><div><h2 id="title"></h2><div id="sub"></div></div><div id="actions" class="line"></div></div>
+<div class="line search" id="search">
+<input id="q" type="search" placeholder="姓名、英文名或 UID" aria-label="搜索球员">
+<select id="filter" aria-label="显示范围"><option value="">全部状态</option><option value="counted">仅计入所选口径</option><option value="gray">灰色经历</option><option value="changed">两种 CA 分组不同</option><option value="pending">待核</option><option value="loan">有租借</option></select>
+<button id="clear">清空筛选</button></div>
+<div id="notice" role="status"></div><div id="body"></div>
+</section>
+<footer>2026 赛季　年龄按 1 月 1 日，分队资格按 11 月 1 日。保存或撤销定档后按当前 CA 自动分队。灰色经历不占在队名额。<br>无罚分积分按各联赛所选阶段的胜平负计算，与名单日期独立。分组不改合同和实际效力记录。</footer>
+</main>
+<dialog id="detail" aria-labelledby="who"><div class="line"><h2 id="who"></h2><button id="close">关闭</button></div><div id="info"></div><div id="edit"></div><div id="error" role="alert"></div></dialog>
+</div><script type="module" src="../v/b800b355856fd44d12a1/g14a/entry.mjs"></script></body></html>
